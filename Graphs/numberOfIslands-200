@@ -6,10 +6,17 @@ class Solution {
 
         vis[i][j] = true;
 
+        // 4 directions
         dfs(i - 1, j, vis, grid, n, m); // top
         dfs(i, j + 1, vis, grid, n, m); // right
         dfs(i + 1, j, vis, grid, n, m); // bottom
         dfs(i, j - 1, vis, grid, n, m); // left 
+
+        // 4 diagonal directions
+        dfs(i - 1, j - 1, vis, grid, n, m); // top-left
+        dfs(i - 1, j + 1, vis, grid, n, m); // top-right
+        dfs(i + 1, j - 1, vis, grid, n, m); // bottom-left
+        dfs(i + 1, j + 1, vis, grid, n, m); // bottom-right
     }
 
     public int numIslands(char[][] grid) {

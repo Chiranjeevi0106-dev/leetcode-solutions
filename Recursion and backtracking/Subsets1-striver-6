@@ -1,0 +1,22 @@
+class Solution {
+   public void getAllSubsets(int[] nums, List<Integer> ans, int i, int sum) {
+        if(i == nums.length) {
+            ans.add(sum);
+            return;
+        }
+
+        //include
+        getAllSubsets(nums, ans, i + 1, sum + nums[i]);
+
+        //exclude
+        getAllSubsets(nums, ans, i + 1, sum);
+    }
+
+    public List<Integer> subsetSums(int[] nums) {
+       List<Integer> ans = new ArrayList<>();
+
+       getAllSubsets(nums, ans, 0, 0);
+
+       return ans;
+    }
+}
